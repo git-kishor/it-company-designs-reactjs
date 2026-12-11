@@ -1,6 +1,6 @@
 # Code Ka Kida
 
-Code Ka Kida is a full-stack studio website for a software services and product company that builds custom e-commerce platforms, bespoke CRMs, and ready-to-deploy SaaS products. The project includes a React marketing website and an Express + MySQL REST API that captures leads from the contact page.
+Code Ka Kida is a full-stack studio website for a software services and product company that builds custom e-commerce platforms, bespoke CRMs, and ready-to-deploy SaaS products. The website design was generated with **Google Stitch**, then implemented as a React app, backed by an Express + MySQL REST API that captures leads from the contact page.
 
 ## Features
 
@@ -357,7 +357,7 @@ The steps below target a typical shared hosting setup (cPanel / CloudLinux) that
 
 ## Credits
 
-- **Design reference:** Code Ka Kida design system and page exports in `design/stitch_code_ka_kida_website` (Stitch export) used as the visual source for the React implementation.
+- **Design (Google Stitch):** The website UI/design was generated using [Google Stitch](https://stitch.withgoogle.com/). The Stitch export (page designs and `code_ka_kida_design_system.md`) is included in `design/` and was used as the visual reference for the React implementation.
 - **Fonts (Google Fonts):** [Fraunces](https://fonts.google.com/specimen/Fraunces), [Geologica](https://fonts.google.com/specimen/Geologica), [Azeret Mono](https://fonts.google.com/specimen/Azeret+Mono).
 - **Icons:** [Material Symbols Outlined](https://fonts.google.com/icons) (Google Fonts).
 - **Images:** Stock photography sourced from [Unsplash](https://unsplash.com) (used in `frontend/public/images` as equivalents for the original signed design-export image URLs).
