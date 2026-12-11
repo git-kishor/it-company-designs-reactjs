@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Code Ka Kida</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'accent-soft': '#FFEDE3',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B0BEFE',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#6B3700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#8D4B00',
+        'light-on-tertiary-container': '#FFCBA3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#A4B2F1',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#8D4B00',
+        'dark-on-tertiary-container': '#FFCBA3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Geologica"', 'sans-serif'],
+        'body': ['"Geologica"', 'sans-serif'],
+        'label': ['"Azeret Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&amp;family=Geologica:wght@400;500;600;700&amp;family=Azeret+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b-[1.5px] border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
+        <a href="../home/Home.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="8" fill="#0037B0" stroke="#1A1B23" stroke-width="1.5"></rect>
+            <path d="M12.5 13L8.5 18L12.5 23" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M23.5 13L27.5 18L23.5 23" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="18" cy="18" r="3.5" fill="#D97706"></circle>
+            <path d="M16 12.5L18 14.5L20 12.5" stroke="#FFEDE3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Code Ka Kida</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+          <a href="../home/Home.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">Home</a>
+          <a href="../about-us/AboutUs.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">About Us</a>
+          <a href="../contact-us/ContactUs.html" aria-current="page" class="font-body text-label-lg text-light-primary border-b-2 border-light-primary py-1">Contact Us</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="../contact-us/ContactUs.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary border border-light-primary font-body shadow-[3px_3px_0px_0px_rgba(26,27,35,0.16)] hover:bg-light-primary-container hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Request a Quote</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="max-w-7xl mx-auto px-6 lg:px-12 py-16 flex flex-col gap-12">
+        <!-- Page Intro -->
+        <div class="flex flex-col items-start gap-4 max-w-3xl">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-surface-container-low text-success border border-success/30">
+            <span class="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">ACCEPTING NEW BUILDS &amp; PRODUCT DEMOS</span>
+          </span>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Start a project or book a technical call.</h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">Tell us what you are building for a fixed-scope estimate within 24 hours, or pick a slot to speak directly with our engineering leads.</p>
+        </div>
+
+        <!-- Split Form & Direct Info -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Dual-mode Conversion Card -->
+          <div class="lg:col-span-7">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-6 p-6 lg:p-8 rounded-md bg-light-surface-container-lowest border-[1.5px] border-light-on-surface shadow-[6px_6px_0px_0px_rgba(26,27,35,0.10)]">
+              <!-- Mode Switcher -->
+              <div class="grid grid-cols-2 gap-2 p-1.5 rounded bg-light-surface-container-low border border-light-outline-variant" role="tablist" aria-label="Contact mode">
+                <button type="button" role="tab" aria-selected="true" id="mode-quote" onclick="switchContactMode(&#39;quote&#39;)" class="py-2.5 px-4 rounded-sm font-body text-label-lg bg-light-surface-container-lowest text-light-primary border border-light-outline-variant shadow-sm">
+                  Request a Project Quote
+                </button>
+                <button type="button" role="tab" aria-selected="false" id="mode-call" onclick="switchContactMode(&#39;call&#39;)" class="py-2.5 px-4 rounded-sm font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface">
+                  Book a Discovery Call
+                </button>
+              </div>
+
+              <!-- Quote Form -->
+              <form id="form-quote" onsubmit="handleFormSubmit(event, &#39;quote&#39;)" class="flex flex-col gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full name</span>
+                    <input type="text" required placeholder="Rohan Deshmukh" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-outline border-[1.5px] border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none font-body text-body-md">
+                  </label>
+
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Work email</span>
+                    <div class="relative flex items-center">
+                      <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-outline absolute left-3.5 pointer-events-none">mail</span>
+                      <input type="email" required placeholder="rohan@vastracraft.in" inputmode="email" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-outline border-[1.5px] border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none font-body text-body-md">
+                    </div>
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Company name</span>
+                    <input type="text" placeholder="VastraCraft Retail Pvt. Ltd." class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-outline border-[1.5px] border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none font-body text-body-md">
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">What do you need?</span>
+                    <select class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none font-body text-body-md">
+                      <option>Custom e-Commerce Platform</option>
+                      <option>Bespoke CRM System</option>
+                      <option>KidaCommerce / KidaCRM License</option>
+                      <option>Dedicated Engineering Pod</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Project brief &amp; target timeline</span>
+                  <textarea rows="4" required placeholder="Share your current stack, key workflows (e.g., ERP sync, WhatsApp CRM), and target launch month..." class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-outline border-[1.5px] border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none font-body text-body-md"></textarea>
+                </label>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">NDA-ready. Architecture proposal within 24 hours.</span>
+                  <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary border border-light-primary font-body shadow-[3px_3px_0px_0px_rgba(26,27,35,0.16)] hover:bg-light-primary-container hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-transform duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg" class="font-body text-label-lg">Send Project Brief</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Discovery Call Form -->
+              <form id="form-call" onsubmit="handleFormSubmit(event, &#39;call&#39;)" class="hidden flex-col gap-5">
+                <div class="flex flex-col gap-2">
+                  <span class="font-label text-label-md text-light-on-surface">Select a 30-min IST slot</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="slot" value="Tomorrow, 11:00 AM IST" checked class="peer sr-only">
+                      <div class="p-3 rounded border-[1.5px] border-light-outline-variant peer-checked:border-light-primary peer-checked:bg-light-surface-container-low text-center">
+                        <span class="block font-body text-label-lg text-light-on-surface">Tomorrow</span>
+                        <span class="block font-label text-label-sm text-light-primary tabular-nums">11:00 AM IST</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="slot" value="Thu, 3:30 PM IST" class="peer sr-only">
+                      <div class="p-3 rounded border-[1.5px] border-light-outline-variant peer-checked:border-light-primary peer-checked:bg-light-surface-container-low text-center">
+                        <span class="block font-body text-label-lg text-light-on-surface">Thursday</span>
+                        <span class="block font-label text-label-sm text-light-primary tabular-nums">3:30 PM IST</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="slot" value="Fri, 10:30 AM IST" class="peer sr-only">
+                      <div class="p-3 rounded border-[1.5px] border-light-outline-variant peer-checked:border-light-primary peer-checked:bg-light-surface-container-low text-center">
+                        <span class="block font-body text-label-lg text-light-on-surface">Friday</span>
+                        <span class="block font-label text-label-sm text-light-primary tabular-nums">10:30 AM IST</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Your name</span>
+                    <input type="text" required placeholder="Ananya Iyer" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-outline border-[1.5px] border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none font-body text-body-md">
+                  </label>
+
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Calendar email</span>
+                    <div class="relative flex items-center">
+                      <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-outline absolute left-3.5 pointer-events-none">mail</span>
+                      <input type="email" required placeholder="ananya@nirmaansupply.in" inputmode="email" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-outline border-[1.5px] border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none font-body text-body-md">
+                    </div>
+                  </label>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Google Meet invite sent immediately with Arjun &amp; Meera.</span>
+                  <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary text-light-on-primary border border-light-primary font-body shadow-[3px_3px_0px_0px_rgba(26,27,35,0.16)] hover:bg-light-primary-container hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-transform duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                    <span data-design-text-token="label-lg" class="font-body text-label-lg">Confirm Discovery Call</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Confirmation Banner -->
+              <div id="form-success" class="hidden p-4 rounded bg-light-surface-container-low border-[1.5px] border-success text-light-on-surface flex items-center gap-3">
+                <span class="material-symbols-outlined text-[22px] text-success" aria-hidden="true">check_circle</span>
+                <p id="form-success-msg" class="font-body text-body-md">Received. Our engineering leads will reply within 24 hours.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right: Direct Studio Details & Process -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <article class="flex flex-col gap-5 p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-md text-light-primary">DIRECT STUDIO CHANNELS</span>
+              <div class="flex flex-col gap-4">
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary mt-0.5" aria-hidden="true">mail</span>
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface">hello@codekakida.in</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">New builds, RFPs, and product licensing</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary mt-0.5" aria-hidden="true">call</span>
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface tabular-nums">+91 80 4128 7490</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Mon–Fri, 10:00 AM – 7:00 PM IST</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary mt-0.5" aria-hidden="true">location_on</span>
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-light-on-surface">Indiranagar, Bengaluru</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">42, 100 Feet Road, Bengaluru 560038</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="flex flex-col gap-4 p-6 rounded-md bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant">
+              <span class="font-label text-label-md text-light-tertiary">WHAT HAPPENS NEXT</span>
+              <ol class="flex flex-col gap-3">
+                <li class="flex items-start gap-3">
+                  <span class="font-label text-label-md text-light-primary tabular-nums">01</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">A principal architect reviews your brief or current storefront/CRM bottlenecks.</p>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-label text-label-md text-light-primary tabular-nums">02</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">We run a focused 30-minute technical call to align on integrations and scope.</p>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-label text-label-md text-light-primary tabular-nums">03</span>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">You receive a clear milestone plan, fixed-sprint quote, and team roster.</p>
+                </li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-surface-container-low border-t-[1.5px] border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="33" height="33" rx="8" fill="#0037B0" stroke="#1A1B23" stroke-width="1.5"></rect>
+              <path d="M12.5 13L8.5 18L12.5 23" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M23.5 13L27.5 18L23.5 23" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="18" cy="18" r="3.5" fill="#D97706"></circle>
+            </svg>
+            <span class="font-headline text-title-lg text-light-on-surface">Code Ka Kida</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant max-w-sm">Custom e-Commerce platforms, bespoke CRMs, and production SaaS products engineered in Bengaluru for ambitious teams worldwide.</p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <span class="font-label text-label-sm text-light-on-surface">PAGES</span>
+          <a href="../home/Home.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Home</a>
+          <a href="../about-us/AboutUs.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">About Us</a>
+          <a href="../contact-us/ContactUs.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Contact Us</a>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-2">
+          <span class="font-label text-label-sm text-light-on-surface">STUDIO CONTACT</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">hello@codekakida.in</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 80 4128 7490</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">100 Feet Road, Indiranagar, Bengaluru 560038</span>
+        </div>
+      </div>
+      <div class="border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span class="font-body text-body-sm text-light-on-surface-variant">© 2026 Code Ka Kida Software Pvt. Ltd.</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">BUILT WITH PRECISION</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function switchContactMode(mode) {
+      const quoteTab = document.getElementById('mode-quote');
+      const callTab = document.getElementById('mode-call');
+      const quoteForm = document.getElementById('form-quote');
+      const callForm = document.getElementById('form-call');
+      const successBox = document.getElementById('form-success');
+      successBox.classList.add('hidden');
+
+      if (mode === 'quote') {
+        quoteTab.setAttribute('aria-selected', 'true');
+        callTab.setAttribute('aria-selected', 'false');
+        quoteTab.className = 'py-2.5 px-4 rounded-sm font-body text-label-lg bg-light-surface-container-lowest text-light-primary border border-light-outline-variant shadow-sm';
+        callTab.className = 'py-2.5 px-4 rounded-sm font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface';
+        quoteForm.classList.remove('hidden');
+        quoteForm.classList.add('flex');
+        callForm.classList.add('hidden');
+        callForm.classList.remove('flex');
+      } else {
+        callTab.setAttribute('aria-selected', 'true');
+        quoteTab.setAttribute('aria-selected', 'false');
+        callTab.className = 'py-2.5 px-4 rounded-sm font-body text-label-lg bg-light-surface-container-lowest text-light-primary border border-light-outline-variant shadow-sm';
+        quoteTab.className = 'py-2.5 px-4 rounded-sm font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface';
+        callForm.classList.remove('hidden');
+        callForm.classList.add('flex');
+        quoteForm.classList.add('hidden');
+        quoteForm.classList.remove('flex');
+      }
+    }
+
+    function handleFormSubmit(e, mode) {
+      e.preventDefault();
+      const successBox = document.getElementById('form-success');
+      const msg = document.getElementById('form-success-msg');
+      msg.textContent = mode === 'quote'
+        ? 'Project brief received. Our engineering leads will send an architecture proposal within 24 hours.'
+        : 'Discovery call slot reserved. A Google Meet invite has been sent to your calendar email.';
+      successBox.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

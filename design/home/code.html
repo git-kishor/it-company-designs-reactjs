@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Ka Kida — Custom e-Commerce, CRMs &amp; Software Products</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'accent-soft': '#FFEDE3',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B0BEFE',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#6B3700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#8D4B00',
+        'light-on-tertiary-container': '#FFCBA3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#A4B2F1',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#8D4B00',
+        'dark-on-tertiary-container': '#FFCBA3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Geologica"', 'sans-serif'],
+        'body': ['"Geologica"', 'sans-serif'],
+        'label': ['"Azeret Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&amp;family=Geologica:wght@400;500;600;700&amp;family=Azeret+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b-[1.5px] border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
+        <a href="../home/Home.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="8" fill="#0037B0" stroke="#1A1B23" stroke-width="1.5"></rect>
+            <path d="M12.5 13L8.5 18L12.5 23" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M23.5 13L27.5 18L23.5 23" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="18" cy="18" r="3.5" fill="#D97706"></circle>
+            <path d="M16 12.5L18 14.5L20 12.5" stroke="#FFEDE3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Code Ka Kida</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+          <a href="../home/Home.html" aria-current="page" class="font-body text-label-lg text-light-primary border-b-2 border-light-primary py-1">Home</a>
+          <a href="../about-us/AboutUs.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">About Us</a>
+          <a href="../contact-us/ContactUs.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">Contact Us</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="../contact-us/ContactUs.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary border border-light-primary font-body shadow-[3px_3px_0px_0px_rgba(26,27,35,0.16)] hover:bg-light-primary-container hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Request a Quote</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 flex flex-col items-start gap-6">
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft text-light-tertiary border border-accent/30">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">SOFTWARE SERVICES &amp; PRODUCTS</span>
+            </span>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Custom commerce &amp; CRM software, shipped by engineers who obsess over the details.</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Code Ka Kida builds custom e-Commerce platforms, bespoke CRMs, and ready-to-deploy SaaS products for retail and B2B teams outgrowing off-the-shelf templates.</p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <!-- COMPONENT: button-primary -->
+              <a href="../contact-us/ContactUs.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary border border-light-primary font-body shadow-[3px_3px_0px_0px_rgba(26,27,35,0.16)] hover:bg-light-primary-container hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-transform duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Request a Quote</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="../contact-us/ContactUs.html?mode=call" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-on-surface font-body shadow-[3px_3px_0px_0px_rgba(26,27,35,0.08)] hover:bg-light-surface-container-low hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-transform duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Book a Discovery Call</span>
+              </a>
+            </div>
+
+            <!-- Metric Strip -->
+            <div class="grid grid-cols-3 gap-6 pt-6 mt-2 border-t border-light-outline-variant w-full max-w-xl">
+              <div class="flex flex-col gap-1">
+                <span class="font-headline text-headline-md text-light-on-surface tabular-nums">42+</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">CUSTOM BUILDS SHIPPED</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-headline text-headline-md text-light-primary tabular-nums">99.98%</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">PLATFORM UPTIME</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-headline text-headline-md text-light-on-surface tabular-nums">14 Days</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">SPRINT CADENCE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Product & Platform Preview Card -->
+          <div class="lg:col-span-5">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-5 p-6 rounded-md bg-light-surface-container-lowest border-[1.5px] border-light-on-surface shadow-[6px_6px_0px_0px_rgba(26,27,35,0.10)]">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Live production systems" class="inline-block w-2.5 h-2.5 rounded-full bg-success"></span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">STUDIO ARCHITECTURE</span>
+                </div>
+                <div class="inline-flex rounded bg-light-surface-container-low p-1 border border-light-outline-variant" role="tablist" aria-label="Platform preview">
+                  <button type="button" role="tab" aria-selected="true" onclick="switchPreview(&#39;commerce&#39;)" id="tab-commerce" class="px-2.5 py-1 rounded-sm font-label text-label-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant">KidaCommerce</button>
+                  <button type="button" role="tab" aria-selected="false" onclick="switchPreview(&#39;crm&#39;)" id="tab-crm" class="px-2.5 py-1 rounded-sm font-label text-label-sm text-light-on-surface-variant">KidaCRM</button>
+                </div>
+              </div>
+
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC6tIcnYQGy1VPMx0Wq8IBctdPXj2FRDKuC1YAAWAIseeyvE3qcxCwxiuomft1eJ0HCi-icd7bh-xUnnGWg6Am474F_crViXokhqW9d4TnsqnaY69FeXNcDqX5LuScf6PiP-7EaTd8nOXMQ6jB2trSlB47qxgyuOZHp-qzQGhJIcwKB3160_kHvwfHfUdFQaea4KdM0kz8UYfGShn2vYXByh_-U6pFfKoalFpYAnasuGSYkxSuWCCl_-QsH-y5e3VKG" alt="Code Ka Kida custom e-Commerce and CRM workspace on laptop and tablet" class="w-full h-56 object-cover rounded border border-light-outline-variant">
+
+              <div id="panel-commerce" class="flex flex-col gap-3">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h2 class="font-title text-title-md text-light-on-surface">Headless Checkout &amp; ERP Sync</h2>
+                  <span class="font-label text-label-sm text-success tabular-nums">180ms TTFB</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Multi-warehouse stock allocation, GST-compliant invoicing, and instant Razorpay/Stripe checkout.</p>
+              </div>
+
+              <div id="panel-crm" class="hidden flex-col gap-3">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h2 class="font-title text-title-md text-light-on-surface">Unified Lead &amp; Order Pipeline</h2>
+                  <span class="font-label text-label-sm text-light-primary tabular-nums">3.4x Velocity</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Automated WhatsApp follow-ups, territory assignment, and live quote-to-invoice tracking in one view.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Software Services Section -->
+      <section class="bg-light-surface-container-low border-y-[1.5px] border-light-outline-variant py-16">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2 max-w-2xl">
+              <span class="font-label text-label-md text-light-primary">BESPOKE ENGINEERING SERVICES</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">Software built around your operations, not the other way around.</h2>
+            </div>
+            <a href="../contact-us/ContactUs.html" class="inline-flex items-center gap-1.5 font-body text-label-lg text-light-primary hover:underline">
+              <span>Discuss your architecture</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <!-- Service 1: Custom e-Commerce -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-6 p-8 rounded-md bg-light-surface-container-lowest border-[1.5px] border-light-on-surface shadow-[4px_4px_0px_0px_rgba(26,27,35,0.08)]">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-light-surface-container text-light-primary border border-light-outline-variant">
+                    <span class="material-symbols-outlined text-[24px]" aria-hidden="true">storefront</span>
+                  </span>
+                  <span class="font-label text-label-sm text-light-secondary">D2C &amp; B2B WHOLESALE</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Custom e-Commerce Platforms</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">When plugin-heavy storefronts slow down your checkout or break on wholesale pricing tiers, we engineer clean, custom-built commerce platforms.</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                  <li class="flex items-center gap-2 font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">check_circle</span>
+                    <span>Custom tier &amp; bulk pricing</span>
+                  </li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">check_circle</span>
+                    <span>Multi-warehouse ERP sync</span>
+                  </li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">check_circle</span>
+                    <span>Sub-second catalog search</span>
+                  </li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">check_circle</span>
+                    <span>GST &amp; global tax rules</span>
+                  </li>
+                </ul>
+              </div>
+              <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">TYPICAL LAUNCH: 6–10 WEEKS</span>
+                <a href="../contact-us/ContactUs.html" class="inline-flex items-center gap-1.5 font-body text-label-lg text-light-primary hover:underline">
+                  <span>Scope an e-Commerce Build</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Service 2: Bespoke CRMs -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-6 p-8 rounded-md bg-light-surface-container-lowest border-[1.5px] border-light-on-surface shadow-[4px_4px_0px_0px_rgba(26,27,35,0.08)]">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-accent-soft text-light-tertiary border border-accent/30">
+                    <span class="material-symbols-outlined text-[24px]" aria-hidden="true">hub</span>
+                  </span>
+                  <span class="font-label text-label-sm text-light-secondary">SALES &amp; CLIENT OPS</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Bespoke CRM &amp; Ops Systems</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Stop forcing your sales and support reps into bloated spreadsheets or rigid per-seat SaaS. We build CRMs around your exact deal stages.</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                  <li class="flex items-center gap-2 font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">check_circle</span>
+                    <span>WhatsApp &amp; email triggers</span>
+                  </li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">check_circle</span>
+                    <span>Role-based field pipelines</span>
+                  </li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">check_circle</span>
+                    <span>Automated quote &amp; invoice</span>
+                  </li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-light-on-surface">
+                    <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">check_circle</span>
+                    <span>Zero per-seat license tax</span>
+                  </li>
+                </ul>
+              </div>
+              <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">TYPICAL LAUNCH: 4–8 WEEKS</span>
+                <a href="../contact-us/ContactUs.html" class="inline-flex items-center gap-1.5 font-body text-label-lg text-light-primary hover:underline">
+                  <span>Scope a Custom CRM</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flagship Products Section -->
+      <section class="max-w-7xl mx-auto px-6 lg:px-12 py-16 flex flex-col gap-10">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <span class="font-label text-label-md text-light-tertiary">READY-TO-DEPLOY PRODUCTS</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">Our software products, battle-tested in production.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <!-- Product 1: KidaCommerce -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-6 p-6 rounded-md bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-3">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">KidaCommerce Engine</h3>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft text-light-tertiary border border-accent/30">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">V2.4 RELEASE</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">A modular headless storefront and order management core that deploys in days and scales to 50,000+ SKUs with full source ownership.</p>
+            </div>
+            <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+              <span class="font-label text-label-sm text-light-on-surface-variant">NEXT.JS + POSTGRES + REDIS</span>
+              <a href="../contact-us/ContactUs.html" class="inline-flex items-center gap-1.5 font-body text-label-lg text-light-primary hover:underline">
+                <span data-design-text-token="label-lg">Request Product Demo</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Product 2: KidaCRM -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-6 p-6 rounded-md bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-3">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">KidaCRM Suite</h3>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-success border border-success/30">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">SELF-HOSTED OR CLOUD</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Fast, keyboard-first CRM with native WhatsApp Business sync, automated lead scoring, and custom webhook workflows for growing teams.</p>
+            </div>
+            <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+              <span class="font-label text-label-sm text-light-on-surface-variant">WHATSAPP + REST + WEBHOOKS</span>
+              <a href="../contact-us/ContactUs.html" class="inline-flex items-center gap-1.5 font-body text-label-lg text-light-primary hover:underline">
+                <span data-design-text-token="label-lg">Request Product Demo</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Client Outcomes Strip -->
+      <section class="max-w-7xl mx-auto px-6 lg:px-12 pb-16 flex flex-col gap-8">
+        <div class="flex items-baseline justify-between gap-4 border-b border-light-outline-variant pb-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Recent client outcomes</h2>
+          <a href="../about-us/AboutUs.html" class="font-body text-label-lg text-light-primary hover:underline">Meet the engineering team</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article class="h-full flex flex-col justify-between gap-4 p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm text-light-primary">D2C APPAREL</span>
+              <h3 class="font-title text-title-md text-light-on-surface">VastraCraft India</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Replaced slow monolithic plugins with a custom headless storefront and automated return portal.</p>
+            </div>
+            <p class="font-headline text-title-lg text-light-on-surface tabular-nums pt-2 border-t border-light-outline-variant">-38% checkout drop-off</p>
+          </article>
+
+          <article class="h-full flex flex-col justify-between gap-4 p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm text-light-primary">B2B DISTRIBUTION</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Nirmaan Supply Co.</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Deployed bespoke CRM + dealer ordering portal synced directly with Tally and regional warehouses.</p>
+            </div>
+            <p class="font-headline text-title-lg text-light-on-surface tabular-nums pt-2 border-t border-light-outline-variant">3.4x faster quote-to-cash</p>
+          </article>
+
+          <article class="h-full flex flex-col justify-between gap-4 p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm text-light-primary">RETAIL PHARMACY</span>
+              <h3 class="font-title text-title-md text-light-on-surface">ArogyaCare Clinics</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Built multi-city prescription e-Commerce and patient refill CRM with WhatsApp reminders.</p>
+            </div>
+            <p class="font-headline text-title-lg text-light-on-surface tabular-nums pt-2 border-t border-light-outline-variant">18,000+ daily orders</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Conversion CTA Band -->
+      <section class="max-w-7xl mx-auto px-6 lg:px-12 pb-16">
+        <div class="p-8 lg:p-12 rounded-md bg-light-primary text-light-on-primary border-[1.5px] border-light-on-surface shadow-[6px_6px_0px_0px_rgba(26,27,35,0.16)] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-primary text-balance">Ready to replace brittle workarounds with software that fits?</h2>
+            <p class="font-body text-body-md text-light-on-primary/90 text-pretty">Share your requirements for a fixed-scope quote, or book a 30-minute technical discovery call with our lead architects.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="../contact-us/ContactUs.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-on-surface font-body shadow-[3px_3px_0px_0px_rgba(26,27,35,0.20)] hover:-translate-y-0.5 transition-transform duration-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Request a Quote</span>
+            </a>
+            <a href="../contact-us/ContactUs.html?mode=call" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-transparent text-light-on-primary border-[1.5px] border-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Book a Discovery Call</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-surface-container-low border-t-[1.5px] border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="33" height="33" rx="8" fill="#0037B0" stroke="#1A1B23" stroke-width="1.5"></rect>
+              <path d="M12.5 13L8.5 18L12.5 23" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M23.5 13L27.5 18L23.5 23" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="18" cy="18" r="3.5" fill="#D97706"></circle>
+            </svg>
+            <span class="font-headline text-title-lg text-light-on-surface">Code Ka Kida</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant max-w-sm">Custom e-Commerce platforms, bespoke CRMs, and production SaaS products engineered in Bengaluru for ambitious teams worldwide.</p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <span class="font-label text-label-sm text-light-on-surface">PAGES</span>
+          <a href="../home/Home.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Home</a>
+          <a href="../about-us/AboutUs.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">About Us</a>
+          <a href="../contact-us/ContactUs.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Contact Us</a>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-2">
+          <span class="font-label text-label-sm text-light-on-surface">STUDIO CONTACT</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">hello@codekakida.in</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 80 4128 7490</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">100 Feet Road, Indiranagar, Bengaluru 560038</span>
+        </div>
+      </div>
+      <div class="border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span class="font-body text-body-sm text-light-on-surface-variant">© 2026 Code Ka Kida Software Pvt. Ltd.</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">BUILT WITH PRECISION</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function switchPreview(tab) {
+      const commerceBtn = document.getElementById('tab-commerce');
+      const crmBtn = document.getElementById('tab-crm');
+      const commercePanel = document.getElementById('panel-commerce');
+      const crmPanel = document.getElementById('panel-crm');
+
+      if (tab === 'commerce') {
+        commerceBtn.setAttribute('aria-selected', 'true');
+        crmBtn.setAttribute('aria-selected', 'false');
+        commerceBtn.className = 'px-2.5 py-1 rounded-sm font-label text-label-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant';
+        crmBtn.className = 'px-2.5 py-1 rounded-sm font-label text-label-sm text-light-on-surface-variant';
+        commercePanel.classList.remove('hidden');
+        commercePanel.classList.add('flex');
+        crmPanel.classList.add('hidden');
+        crmPanel.classList.remove('flex');
+      } else {
+        crmBtn.setAttribute('aria-selected', 'true');
+        commerceBtn.setAttribute('aria-selected', 'false');
+        crmBtn.className = 'px-2.5 py-1 rounded-sm font-label text-label-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant';
+        commerceBtn.className = 'px-2.5 py-1 rounded-sm font-label text-label-sm text-light-on-surface-variant';
+        crmPanel.classList.remove('hidden');
+        crmPanel.classList.add('flex');
+        commercePanel.classList.add('hidden');
+        commercePanel.classList.remove('flex');
+      }
+    }
+  </script>
+
+
+</body></html>
