@@ -22,6 +22,12 @@ export const env = Object.freeze({
     .map((origin) => origin.trim())
     .filter(Boolean),
   adminApiKey: process.env.ADMIN_API_KEY?.trim() ?? '',
+  admin: {
+    username: process.env.ADMIN_USERNAME?.trim() ?? '',
+    password: process.env.ADMIN_PASSWORD ?? '',
+    sessionSecret: process.env.ADMIN_SESSION_SECRET?.trim() || process.env.ADMIN_API_KEY?.trim() || '',
+    tokenTtlHours: toInt(process.env.ADMIN_TOKEN_TTL_HOURS, 8),
+  },
   rateLimit: {
     windowMs: toInt(process.env.RATE_LIMIT_WINDOW_MS, 15 * 60 * 1000),
     max: toInt(process.env.RATE_LIMIT_MAX, 10),

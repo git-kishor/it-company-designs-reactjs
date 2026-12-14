@@ -26,7 +26,7 @@ app.use(
       return callback(new HttpError(403, `Origin ${origin} is not allowed by CORS`))
     },
     methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'x-api-key'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'x-api-key'],
     maxAge: 86400,
   }),
 )

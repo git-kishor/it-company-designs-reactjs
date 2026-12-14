@@ -8,11 +8,13 @@ import {
   listContacts,
   updateContactStatus,
 } from '../controllers/contact.controller.js'
+import { getAdminSession, loginAdmin, logoutAdmin } from '../controllers/admin-auth.controller.js'
 import {
   createContactSchema,
   listContactsQuerySchema,
   updateContactStatusSchema,
 } from '../validators/contact.validator.js'
+import { adminLoginSchema } from '../validators/admin.validator.js'
 import { validateBody, validateQuery } from '../middleware/validate.js'
 import { contactSubmissionLimiter } from '../middleware/rate-limit.js'
 
@@ -45,7 +47,12 @@ router.post(
   asyncHandler(createContact),
 )
 
-// Admin: protected by the x-api-key header (ADMIN_API_KEY).
+// Admin auth (session token for the admin panel).
+router.post('/admin/login', validateBody(adminLoginSchema), asyncHandler(loginAdmin))
+router.get('/admin/session', requireAdmin, asyncHandler(getAdminSession))
+router.post('/admin/logout', requireAdmin, asyncHandler(logoutAdmin))
+
+// Admin: protected by Bearer token or x-api-key.
 router.get(
   '/contacts',
   requireAdmin,
